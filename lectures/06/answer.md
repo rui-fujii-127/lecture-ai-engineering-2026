@@ -18,7 +18,13 @@ step 4 では、aws を書き加えるまえに実行させると、fetch を使
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと：
+- 取り組んだレベル：基礎 
+- やったこと：MCP サーバーに、get_lecture_summary ツール、make_quiz ツールを追加した。
+app/mcp_server.py に、
+server.tool()(tools.get_lecture_summary)
+server.tool()(tools.make_quiz)
+を追記した。
 - 結果：
-- 気づき・疑問：
+[tool call]:  glossary_get_lecture_summary({'lecture': 2})
+[tool call]:  glossary_make_quiz({'lecture': 2})
+- 気づき・疑問： MCP サーバーは第三者の環境というイメージがあったが、自分で作って自分で公開することもできるというのが不思議な感覚だった。
