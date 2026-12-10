@@ -4,20 +4,48 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
-
++ architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：E28BHEUGJL9WL3
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+026-12-10T13:47:16.917000+00:00 2026/12/10/[$LATEST]e2c229c248ad479fb9c693d528309aa3 Bedrock response: {"output": {"message": {"content": [{"text": "眠いのは体が休息を必要としているサインです。寝る準備を始めるのもいいでしょう。就寝前にリラックスできる活動、例えば読書や軽いストレッチをしてみるのもいいかもしれません。ゆっくり休んで、明日も元気に過ごせるようにしましょうね。良い夢を！🌙😴"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 37, "outputTokens": 78, "totalTokens": 115, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-10T13:47:16.938000+00:00 2026/12/10/[$LATEST]e2c229c248ad479fb9c693d528309aa3 REPORT RequestId: 0c300f5f-ec1a-4ca8-889c-d0a6167e5755  Duration: 5809.05 ms    Billed Duration: 6175 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 365.89 ms
 ```
 
 - 気づき・疑問：
