@@ -57,6 +57,17 @@
 - どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
 - やったこと：
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+　　動作：2026-12-10T13:47, モデル：us.amazon.nova-lite-v1:0, トークン数：3268(入力トークン数2756、出力トークン数512), 実行時間：2.73秒
+　　公開範囲：APIやサインアップは、本人のみ
+　　構成：
+画面の配信
+　aws_s3_bucket.website
+　aws_s3_bucket_cors_configuration.website
+　aws_s3_bucket_policy.website
+　aws_s3_bucket_public_access_block.website　
+　aws_cloudfront_distribution.website
+　aws_cloudfront_origin_access_control.website
+　　月額試算：
 - AI ツールを使った箇所と、自分で確かめた範囲：
 - 気づき・疑問：
 
