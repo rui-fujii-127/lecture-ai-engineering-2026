@@ -63,12 +63,61 @@
 画面の配信
 　aws_s3_bucket.website
 　aws_s3_bucket_cors_configuration.website
+　aws_s3_bucket_public_access_block.website
 　aws_s3_bucket_policy.website
-　aws_s3_bucket_public_access_block.website　
 　aws_cloudfront_distribution.website
 　aws_cloudfront_origin_access_control.website
+　data.aws_cloudfront_cache_policy.caching_optimized
+　data.aws_cloudfront_response_headers_policy.security_headers
+　data.aws_iam_policy_document.website_bucket
+画面ファイルの保存
+　aws_s3_object.frontend
+　aws_s3_object.index_html
+　aws_s3_object.config_js
+利用者の認証
+　aws_cognito_user.allowed
+　aws_cognito_user_pool.chatbot
+　aws_cognito_user_pool_client.chatbot
+APIの入り口
+　aws_api_gateway_resource.chat
+　aws_api_gateway_rest_api.chatbot
+　aws_api_gateway_authorizer.cognito
+　aws_api_gateway_method.chat_post
+　aws_api_gateway_integration.chat_post
+　aws_lambda_permission.api_gateway
+　aws_api_gateway_method.options["chat"]
+　aws_api_gateway_method.options["root"]
+　aws_api_gateway_integration.options["chat"]
+　aws_api_gateway_integration.options["root"]
+　aws_api_gateway_method_response.options["chat"]
+　aws_api_gateway_method_response.options["root"]
+　aws_api_gateway_integration_response.options["chat"]
+　aws_api_gateway_integration_response.options["root"]
+　aws_api_gateway_gateway_response.cors["DEFAULT_4XX"]
+　aws_api_gateway_gateway_response.cors["DEFAULT_5XX"]
+　aws_api_gateway_deployment.chatbot
+　aws_api_gateway_stage.prod
+アプリの処理
+　data.aws_iam_policy_document.lambda_assume_role
+　aws_iam_role.chat_lambda
+　aws_lambda_function.chat
+回答の生成
+　aws_iam_role_policy.chat_lambda_bedrock
+ログ
+# ログを書き込む権限
+　aws_iam_role_policy_attachment.chat_lambda_basic　
+# 保存期間を設定
+　aws_cloudwatch_log_group.chat_lambda
+　data.archive_file.chat_lambda
+
 　　月額試算：
+利用者 100 人 × 1 日 10 回 × 30 日 = 30,000 回
+usage: 3268(入力トークン数2756、出力トークン数512)
+単価: いずれも100万トークンあたり、入力$0.06, 出力$0.24
+月額: 30,000×(2,756×0.06+512×0.24)/1,000,000
+     =8.6472  約$8.65(約1,384円) 
 - AI ツールを使った箇所と、自分で確かめた範囲：
+　Amazon bedrock の単価を調べるに際して、単価のテーブルが少々複雑だったので、Geminiに聞いた。その後、Amazonウェブサイトにて確認。最も、自分が使っているモデルが本当にGeo Fross-region inference なのかはよく分からないまま。
 - 気づき・疑問：
 
 ### 実装 の記録
